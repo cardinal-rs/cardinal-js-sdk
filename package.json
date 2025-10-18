@@ -1,0 +1,55 @@
+{
+  "name": "@cardinal-rs/cardinal-js-sdk",
+  "version": "1.0.1",
+  "description": "TypeScript definitions for Cardinal configuration bindings.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cardinal-rs/cardinal-js-sdk.git"
+  },
+  "keywords": [
+    "cardinal",
+    "wasm",
+    "proxy",
+    "types"
+  ],
+  "author": "Cardinal Contributors",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cardinal-rs/cardinal-js-sdk/issues"
+  },
+  "homepage": "https://github.com/cardinal-rs/cardinal-js-sdk#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./types/*": {
+      "types": "./dist/*.d.ts",
+      "require": "./dist/*.js",
+      "default": "./dist/*.js"
+    },
+    "./bindings/*": {
+      "types": "./dist/bindings/*.d.ts",
+      "require": "./dist/bindings/*.js",
+      "default": "./dist/bindings/*.js"
+    },
+    "./package.json": "./package.json"
+  }
+}
